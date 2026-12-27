@@ -66,6 +66,15 @@ Avalonia-OnlineAppInstaller/
 - 在线安装会从软件官方源或第三方源下载并执行安装程序，请确认网络与来源可信；软件版权归各自权利人所有。
 - 批量安装/升级可能修改系统，建议先在测试环境验证；因安装包、网络或误操作导致的问题由使用者承担。
 
-## 许可
 
-本仓库源码默认保留所有权利（All Rights Reserved）。欢迎学习、参考与交流；未经作者书面许可，请勿整体转载、二次发布或用于商业用途。
+<!-- SCREENSHOTS:START -->
+## 界面预览
+
+![在线安装与运行库选择](docs/screenshots/01-main.png)
+
+<!-- SCREENSHOTS:END -->
+
+## 许可
+本项目基于 [MIT License](LICENSE) 开源，版权所有 © 2026 RiceFlyme。
+
+> 第三方组件（如 Avalonia 等 NuGet 依赖）遵循其各自许可证，具体以各依赖包内的 LICENSE 为准。
