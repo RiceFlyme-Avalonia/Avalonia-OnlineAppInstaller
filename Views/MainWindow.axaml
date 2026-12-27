@@ -1,0 +1,61 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:OnlineAppInstaller.Core;assembly=OnlineAppInstaller"
+        x:Class="OnlineAppInstaller.Views.MainWindow"
+        Title="在线安装应用"
+        Width="900" Height="640"
+        MinWidth="800" MinHeight="560"
+        Background="#EEF1F5"
+        FontFamily="微软雅黑" FontSize="13">
+
+  <Grid RowDefinitions="Auto,*,Auto" Margin="14" RowSpacing="12">
+
+    <!-- 顶部操作按钮（固定不动） -->
+    <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,Auto,*" ColumnSpacing="14" VerticalAlignment="Center">
+      <Button x:Name="btnIntegrate" Grid.Column="0" Classes="FlatButton" Content="集成 WinGet" Padding="18,8" MinWidth="150" FontWeight="SemiBold"/>
+      <Button x:Name="btnInstall" Grid.Column="1" Classes="AccentButton" Content="安装已选应用" Padding="18,8" MinWidth="160" FontWeight="SemiBold"/>
+      <Button x:Name="btnUpgrade" Grid.Column="2" Classes="FlatButton" Content="升级所有软件" Padding="18,8" MinWidth="150" FontWeight="SemiBold"/>
+    </Grid>
+
+    <!-- 软件清单（按分类分组，独立滚动） -->
+    <Border Grid.Row="1" Background="White" CornerRadius="10" Padding="14">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <ItemsControl x:Name="ctlGroups">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="core:AppGroup">
+              <StackPanel Spacing="6" Margin="0,0,0,14">
+                <TextBlock Text="{Binding Category}" FontWeight="SemiBold" FontSize="12" Foreground="#0E5F77"/>
+                <ItemsControl ItemsSource="{Binding Items}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <UniformGrid Columns="3"/>
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="core:AppEntry">
+                      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="2,3">
+                        <CheckBox Grid.Column="0" IsChecked="{Binding Selected}" Content="{Binding Name}"/>
+                        <TextBlock Grid.Column="1" Text="{Binding Status}" Foreground="#646464"
+                                   VerticalAlignment="Center" MinWidth="90" TextAlignment="Right"/>
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Border>
+
+    <!-- 执行日志（固定不动） -->
+    <Border Grid.Row="2" Background="White" CornerRadius="10" Padding="14">
+      <StackPanel Spacing="8">
+        <TextBlock Text="执行日志" FontWeight="SemiBold" FontSize="12"/>
+        <TextBox x:Name="txtLog" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                 MinHeight="120" Background="#FFFFFF" FontSize="12"/>
+      </StackPanel>
+    </Border>
+
+  </Grid>
+</Window>

@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- 仅 Windows 桌面运行；UI 全走 Avalonia + AXAML，不启用 WinForms/WPF -->
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>OnlineAppInstaller</RootNamespace>
+    <AssemblyName>OnlineAppInstaller</AssemblyName>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>Assets\logo.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Product>软件在线安装器</Product>
+    <Description>内置软件分类清单，winget / PowerShell 在线静默安装、集成 WinGet 与批量升级。</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.5" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.5" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.5" />
+  </ItemGroup>
+
+  <!-- 图标等资源：avares://OnlineAppInstaller/Assets/... -->
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <!-- 裁剪保护：本程序集 Models 由 System.Text.Json 反序列化 API 响应，
+    裁剪静态分析看不到 JSON 属性绑定，会把只读属性元数据移除；整体扎根保留全部成员。 -->
+  <ItemGroup>
+    <TrimmerRootAssembly Include="OnlineAppInstaller" />
+  </ItemGroup>
+
+</Project>
